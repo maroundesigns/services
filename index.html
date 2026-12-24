@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="description" content="Maroun Designs: Ad creatives and motion graphics for DTC fashion, streetwear, and skincare brands running Meta paid social. Monthly retainers from $1,500." />
-  <meta name="keywords" content="DTC ad creative, Meta paid social creative, skincare brand ads, fashion brand motion graphics, streetwear ad design, e-commerce listing images, motion graphics retainer, DTC brand creative agency" />
-  <meta property="og:title" content="Maroun Designs: Ad Creative for DTC Brands" />
-  <meta property="og:description" content="Ad creatives and motion graphics for DTC fashion, streetwear, and skincare brands on Meta paid social. Monthly retainers from $1,500." />
-  <meta property="og:image" content="https://maroundesigns.github.io/portfolio/images/Maroun_Designs_Logo.png" />
-  <meta property="og:image:width" content="1080" />
-  <meta property="og:image:height" content="1350" />
-  <meta property="og:url" content="https://maroundesigns.github.io/portfolio/" />
+  <meta name="description" content="Klaviyo email flows and campaigns for beauty and fashion brands on Shopify, designed and built by Maroun Designs. Core flow build $1,500." />
+  <link rel="canonical" href="https://maroundesigns.com/" />
+  <meta property="og:title" content="Maroun Designs: Emails that bring shoppers back" />
+  <meta property="og:description" content="Klaviyo email flows and campaigns for beauty and fashion brands on Shopify, designed and built by Maroun Designs. Core flow build $1,500." />
+  <meta property="og:image" content="https://maroundesigns.com/images/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://maroundesigns.com/" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://maroundesigns.github.io/portfolio/images/Maroun_Designs_Logo.png" />
+  <meta name="twitter:image" content="https://maroundesigns.com/images/og.jpg" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maroun Designs</title>
+  <title>Maroun Designs | Klaviyo Email for Beauty &amp; Fashion Brands</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
@@ -28,7 +28,7 @@
       --off-black:    #111111;
       --cream:        #F5F0EB;
       --gold:         #C9A84C;
-      --muted:        rgba(245,240,235,0.45);
+      --muted:        rgba(245,240,235,0.64);
       --border:       rgba(245,240,235,0.1);
       --font-display: 'Playfair Display', serif;
       --font-mono:    'DM Mono', monospace;
@@ -45,8 +45,9 @@
     ::-webkit-scrollbar-thumb { background: var(--gold); }
     @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .3; } }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 500; display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; transition: background .4s, border-bottom .4s; }
-    nav.scrolled { background: rgba(8,8,8,.96); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav.scrolled { background: rgba(8,8,8,.97); border-bottom: 1px solid var(--border); }
     .nav-logo { font-family: var(--font-display); font-size: 18px; font-weight: 700; color: var(--cream); text-decoration: none; letter-spacing: .05em; }
+    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 14px 10px; margin-right: -10px; flex-direction: column; gap: 5px; z-index: 600; }
     .nav-links { display: flex; gap: 40px; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; transition: color .3s; }
     .nav-links a:hover { color: var(--gold); }
@@ -321,17 +322,72 @@
     @media (max-width: 900px) { #process .process-grid { grid-template-columns: 1fr; } .who-for { flex-direction: column; gap: 16px; } .who-for-text { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 16px; } }
 
     /* HAMBURGER */
-    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; padding: 4px; flex-direction: column; gap: 5px; z-index: 600; }
     .nav-hamburger span { display: block; width: 22px; height: 1px; background: var(--cream); transition: transform .3s, opacity .3s; }
     .nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
     .nav-hamburger.open span:nth-child(2) { opacity: 0; }
     .nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-    .mobile-menu { position: fixed; inset: 0; background: var(--black); z-index: 490; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 32px; gap: 6px; opacity: 0; pointer-events: none; transition: opacity .35s; }
-    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu { visibility: hidden; position: fixed; inset: 0; background: var(--black); z-index: 490; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 0 32px; gap: 6px; opacity: 0; pointer-events: none; transition: opacity .35s; }
+    .mobile-menu.open { visibility: visible; opacity: 1; pointer-events: all; }
     .mobile-menu a { font-family: var(--font-display); font-size: clamp(32px, 9vw, 52px); font-weight: 700; color: var(--muted); text-decoration: none; letter-spacing: -.02em; line-height: 1.2; transition: color .2s; }
     .mobile-menu a:hover, .mobile-menu a:active { color: var(--cream); }
     .mobile-menu a.mob-cta { color: var(--gold); }
     .mobile-menu-rule { width: 36px; height: 1px; background: var(--gold); opacity: .4; margin: 14px 0; }
+    /* EMAIL REPOSITION, DEC 2026 */
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    section { scroll-margin-top: 40px; }
+    /* Type-only hero: no images, no motion */
+    #hero { display: grid; grid-template-rows: 1fr auto; min-height: 100vh; min-height: 100svh; padding: 132px 48px 44px; gap: 56px; background: var(--black); justify-content: stretch; }
+    .hero-main { align-self: center; }
+    #hero .hero-title, #hero .hero-desc, #hero .hero-actions { opacity: 1; animation: none; transform: none; }
+    .hero-title { font-size: clamp(50px, 5.2vw, 124px); line-height: 1.04; letter-spacing: -.02em; max-width: none; }
+    .hero-title em { font-weight: 400; }
+    .hero-title .nw { white-space: nowrap; }
+    .hero-desc { font-size: clamp(20px, 1.35vw, 25px); line-height: 1.5; max-width: 27em; margin: 30px 0 0; }
+    .hero-actions { display: flex; gap: 12px; margin-top: 38px; }
+    .hero-index { list-style: none; display: flex; flex-wrap: wrap; gap: 14px 56px; padding-top: 26px; border-top: 1px solid var(--border); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    .hero-index span { color: var(--gold); margin-right: 14px; }
+    .btn-solid { display: inline-flex; align-items: center; gap: 14px; background: var(--gold); color: var(--black); text-decoration: none; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; padding: 19px 32px; transition: background .3s; }
+    .btn-solid:hover { background: var(--cream); }
+    .hero-actions .btn-outline { border-color: rgba(245,240,235,.32); font-size: 12px; letter-spacing: .14em; padding: 19px 32px; }
+    .about-text { max-width: 640px; }
+    .mail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 72px; }
+    .mail-card { color: inherit; text-decoration: none; display: block; }
+    .mail-card img { width: 100%; height: auto; display: block; border: 1px solid var(--border); }
+    .mail-card h3 { font-family: var(--font-display); font-size: clamp(38px,4.6vw,64px); font-weight: 900; letter-spacing: -.025em; line-height: 1; margin: 26px 0 12px; transition: color .3s; }
+    .mail-card:hover h3 { color: var(--gold); }
+    .mail-card p { font-family: var(--font-light); font-size: 19px; color: var(--muted); line-height: 1.5; max-width: 460px; }
+    .mail-card .more { display: inline-flex; gap: 10px; align-items: center; margin-top: 16px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border-bottom: 1px solid rgba(201,168,76,.4); padding-bottom: 5px; }
+    .concept { font-size: 12px; color: var(--muted); max-width: 640px; margin: -36px 0 72px; }
+    .also { font-family: var(--font-display); font-size: 24px; margin-bottom: 20px; }
+    .brand-row .br-name { font-size: clamp(32px,3.6vw,48px); }
+    .brand-row { padding: 30px 0; }
+    .services-grid.two { grid-template-columns: 1fr 1fr; }
+    .services-grid.two .service-card { display: flex; flex-direction: column; align-items: flex-start; }
+    .services-grid.two .service-features { margin-bottom: 32px; }
+    .services-grid.two .service-cta { margin-top: auto; }
+    .service-features li, .identity-package-features li { font-size: 13px; }
+    .service-desc, .process-desc, .addon-desc { font-size: 18px; }
+    .identity-package { margin-top: 16px; }
+    .monthly-title { font-family: var(--font-display); font-size: 32px; margin-top: 72px; }
+    .services-note { line-height: 1.6; font-size: 12px; }
+    #process .process-grid { grid-template-columns: repeat(4,1fr); }
+    .process-step { padding: 48px 32px; }
+    .process-num { font-size: 36px; }
+    .contact-title { line-height: 1.02; }
+    .contact-mail { margin-top: 28px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+    @media(max-width:1180px) and (min-width:901px) { #process .process-grid { grid-template-columns: 1fr 1fr; } }
+    @media(max-width:900px) {
+      #hero { padding: 112px 24px 40px; gap: 48px; }
+      .hero-title { font-size: min(10.6vw, 64px); }
+      .hero-desc { margin-top: 24px; }
+      .hero-actions { flex-wrap: wrap; margin-top: 30px; }
+      .hero-actions a { flex: 1 1 auto; justify-content: center; }
+      .hero-index { display: grid; gap: 12px; }
+      .mail-grid { grid-template-columns: 1fr; gap: 48px; margin-bottom: 64px; }
+      .services-grid.two, #process .process-grid { grid-template-columns: 1fr; }
+      .who-for { padding: 24px; }
+      .hero-actions a { flex: 1 1 auto; justify-content: center; }
+    }
   </style>
 </head>
 <body>
@@ -344,280 +400,180 @@
     <a href="#process" class="mob-link">Process</a>
     <a href="#about" class="mob-link">About</a>
     <div class="mobile-menu-rule"></div>
-    <a href="#contact" class="mob-link mob-cta">Hire Me</a>
+    <a href="#contact" class="mob-link mob-cta">Book a Call</a>
   </div>
 
   <nav id="main-nav">
-    <a href="#hero" class="nav-logo">MD.</a>
+    <a href="#hero" class="nav-logo">Maroun Designs</a>
     <ul class="nav-links">
       <li><a href="#work">Work</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#process">Process</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+      <li><a href="#contact" class="nav-cta">Book a Call</a></li>
     </ul>
-    <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <button class="nav-hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <section id="hero">
-    <div class="hero-bg"></div>
-    <p class="hero-tag">Ad Creative &amp; Motion for DTC Brands on Meta Paid Social</p>
-    <h1 class="hero-title">Ad creatives<br>for DTC brands<br>that actually <em>sell.</em></h1>
-    <div class="hero-bottom">
-      <p class="hero-desc">I make static and motion ad creatives for fashion, streetwear, and skincare brands running Meta paid social, delivered on retainer, every month.</p>
-      <a href="#work" class="btn-outline">
-        <span>View Selected Work</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg>
-      </a>
+    <div class="hero-main">
+      <h1 class="hero-title"><span class="nw">Emails that bring</span><br><em class="nw">shoppers back.</em></h1>
+      <p class="hero-desc">I design and build Klaviyo email flows and campaigns for beauty and fashion brands on Shopify.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-solid"><span>See the Emails</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+        <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="btn-outline"><span>Book a Call</span></a>
+      </div>
     </div>
+    <ul class="hero-index" aria-label="What I build">
+      <li><span>01</span>Abandoned checkout</li>
+      <li><span>02</span>Welcome series</li>
+      <li><span>03</span>Win-back flows</li>
+      <li><span>04</span>Monthly campaigns</li>
+    </ul>
   </section>
 
   <section id="work">
     <div class="work-header">
       <div>
         <div class="section-label reveal">Selected Work</div>
-        <h2 class="section-title reveal reveal-delay-1">The Portfolio</h2>
+        <h2 class="section-title reveal reveal-delay-1">Two brands.<br><em style="font-style:italic;color:var(--gold);">Twelve emails.</em></h2>
       </div>
-      <p class="work-tagline reveal reveal-delay-2">Three projects.<br>Three distinct aesthetics.<br>One standard of quality.</p>
     </div>
-
+    <div class="mail-grid">
+      <a href="leve-case-study/index.html" class="mail-card reveal">
+        <img src="images/work/leve-dark.jpg" width="1350" height="1140" loading="lazy" alt="Three LEVÉ emails side by side: the formula, the welcome and the cart reminder" />
+        <h3>LEVÉ</h3>
+        <p>Premium skincare. Seven emails that explain the product instead of discounting it.</p>
+        <span class="more">See all seven <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </a>
+      <a href="sundae-case-study/index.html" class="mail-card reveal reveal-delay-1">
+        <img src="images/work/sundae-dark.jpg" width="1350" height="1140" loading="lazy" alt="Three SUNDAE emails side by side: a limited drop, the cart reminder and the expiring code" />
+        <h3>SUNDAE</h3>
+        <p>Everyday makeup. Five emails built around offers, a limited drop and a sale.</p>
+        <span class="more">See all five <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </a>
+    </div>
+    <p class="concept">LEVÉ and SUNDAE are concept brands I made up to show how I work. Product and model images are AI-generated.</p>
+    <h3 class="also">Brand and motion</h3>
     <div class="brand-index reveal">
-
-      <a href="rouge-case-study/" class="brand-row">
+      <a href="rouge-case-study/index.html" class="brand-row">
         <div class="br-left">
-          <span class="br-num">01</span>
           <span class="br-name">ROUGE</span>
           <div class="br-meta">
-            <span class="br-cat">Luxury Fragrance</span>
-            <div class="br-pills">
-              <span class="br-pill">Editorial</span>
-              <span class="br-pill">Product Static</span>
-              <span class="br-pill">Motion</span>
-            </div>
+            <span class="br-cat">Luxury Fragrance Concept</span>
+            <div class="br-pills"><span class="br-pill">Editorial</span><span class="br-pill">Product Static</span><span class="br-pill">Motion</span></div>
           </div>
         </div>
         <div class="br-right">
-          <div class="br-thumb"><img src="images/Rouge/Rouge_Hero_Ad.png" alt="ROUGE" /></div>
-          <div class="br-meta-right">
-            <span class="br-count">3 pieces</span>
-            <span class="br-arrow">&#x2197;</span>
-          </div>
+          <div class="br-thumb"><img src="images/Rouge/Rouge_Hero_Ad.jpg" loading="lazy" alt="" /></div>
+          <div class="br-meta-right"><span class="br-arrow">&#x2197;</span></div>
         </div>
       </a>
-
-      <a href="veil-case-study/" class="brand-row">
-        <div class="br-left">
-          <span class="br-num">02</span>
-          <span class="br-name">VEIL</span>
-          <div class="br-meta">
-            <span class="br-cat">Premium Fashion</span>
-            <div class="br-pills">
-              <span class="br-pill">Editorial</span>
-              <span class="br-pill">Product Static</span>
-              <span class="br-pill">Motion</span>
-            </div>
-          </div>
-        </div>
-        <div class="br-right">
-          <div class="br-thumb"><img src="images/Veil/Veil_Magazine_Cover.png" alt="VEIL" /></div>
-          <div class="br-meta-right">
-            <span class="br-count">3 pieces</span>
-            <span class="br-arrow">&#x2197;</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="ad-creative-case-study/" class="brand-row">
-        <div class="br-left">
-          <span class="br-num">03</span>
-          <span class="br-name">Ad Creative</span>
-          <div class="br-meta">
-            <span class="br-cat">Paid Social Spec Work</span>
-            <div class="br-pills">
-              <span class="br-pill">Skincare</span>
-              <span class="br-pill">Static Ads</span>
-              <span class="br-pill">3 Formats</span>
-            </div>
-          </div>
-        </div>
-        <div class="br-right">
-          <div class="br-thumb"><img src="images/Ad_Creative/Ad_3.png" alt="Ad Creative Spec Work" /></div>
-          <div class="br-meta-right">
-            <span class="br-count">3 ads</span>
-            <span class="br-arrow">&#x2197;</span>
-          </div>
-        </div>
-      </a>
-
     </div>
-</section>
+  </section>
 
   <section id="services">
     <div class="section-label reveal">What I Offer</div>
     <h2 class="section-title reveal reveal-delay-1">Services &amp;<br><em style="font-style:italic;color:var(--gold);">Pricing</em></h2>
     <div class="who-for reveal">
       <p class="who-for-label">Built For</p>
-      <p class="who-for-text">DTC fashion, streetwear, and skincare brands running or ready to run Meta paid social. If you need creatives that actually perform in the feed, this is for you.</p>
+      <p class="who-for-text">Beauty and fashion brands on Shopify that already have steady traffic or ads running, but basic emails or none at all.</p>
     </div>
-    <div class="services-grid">
-      <div class="service-card reveal">
-        <p class="service-num">01</p>
-        <h3 class="service-title">Starter</h3>
-        <p class="service-desc">The entry point for brands ready to level up their ad creative. Static ads plus a quick-cut motion ad, built for paid social and delivered consistently every month.</p>
-        <div class="service-price"><span class="service-price-amount">$1,500</span><span class="service-price-period">/ month</span></div>
-        <ul class="service-features">
-          <li>4 static ad creatives</li>
-          <li>1 quick-cut motion ad</li>
-          <li>2 format sizes per creative</li>
-          <li>1 revision round per deliverable</li>
-          <li>Meta &amp; TikTok ready</li>
-          <li>10 day turnaround</li>
-        </ul>
-        <a href="#contact" class="service-cta">Get Started <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" stroke-width="1.2"/></svg></a>
-      </div>
-      <div class="service-card reveal reveal-delay-1" style="position:relative;">
-        <div style="position:absolute;top:0;left:0;right:0;background:var(--gold);padding:8px 0;text-align:center;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--black);font-weight:600;">Most Popular</div>
-        <p class="service-num" style="margin-top:28px;">02</p>
-        <h3 class="service-title">Growth</h3>
-        <p class="service-desc">The full package. Static ads and quick-cut motion every month. Everything your brand needs to stay fresh, stop the scroll, and convert consistently.</p>
-        <div class="service-price"><span class="service-price-amount">$2,500</span><span class="service-price-period">/ month</span></div>
-        <ul class="service-features">
-          <li>6 static ad creatives</li>
-          <li>2 quick-cut motion ads</li>
-          <li>3 format sizes per creative</li>
-          <li>2 revision rounds per deliverable</li>
-          <li>Meta &amp; TikTok ready</li>
-          <li>7 day turnaround</li>
-        </ul>
-        <a href="#contact" class="service-cta">Get Started <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" stroke-width="1.2"/></svg></a>
-      </div>
-      <div class="service-card reveal reveal-delay-2">
-        <p class="service-num">03</p>
-        <h3 class="service-title">Premium</h3>
-        <p class="service-desc">For brands serious about dominating their category. Maximum creative output every month: statics and quick-cut motion across every format, with priority turnaround.</p>
-        <div class="service-price"><span class="service-price-amount">$4,500</span><span class="service-price-period">/ month</span></div>
-        <ul class="service-features">
-          <li>8 static ad creatives</li>
-          <li>4 quick-cut motion ads</li>
-          <li>All format sizes</li>
-          <li>3 revision rounds per deliverable</li>
-          <li>Meta &amp; TikTok ready</li>
-          <li>Priority 7 day turnaround</li>
-        </ul>
-        <a href="#contact" class="service-cta">Get Started <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" stroke-width="1.2"/></svg></a>
-      </div>
-    </div>
-    <p class="services-note reveal">Turnaround is measured to first delivery. Revision rounds are scheduled after your feedback.</p>
 
-    <!-- ADD-ON MENU (collapsed by default) -->
+    <div class="identity-package reveal">
+      <div>
+        <p class="identity-package-label">Start Here &middot; One-Time</p>
+        <h3 class="identity-package-title">Core Flow<br>Build</h3>
+        <p class="identity-package-desc">The two automated flows to have in place first: one for new subscribers, one for shoppers who leave at checkout.</p>
+      </div>
+      <ul class="identity-package-features">
+          <li>Welcome series, 3 emails</li>
+          <li>Abandoned checkout, 2 emails</li>
+          <li>Copy, design and Klaviyo setup</li>
+          <li>Tested in Gmail, Apple Mail and Outlook</li>
+          <li>Light and dark mode versions</li>
+          <li>2 revision rounds</li>
+      </ul>
+      <div class="identity-package-price-block">
+        <div class="identity-package-price">$1,500</div>
+        <p class="identity-package-period">One-time fee</p>
+        <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="service-cta">Book a Call <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+
+    <h3 class="monthly-title reveal">Then keep sending</h3>
+    <div class="services-grid two">
+      <div class="service-card reveal">
+        <h3 class="service-title">4 campaigns a month</h3>
+        <p class="service-desc">About one email a week for launches, restocks, offers and stories.</p>
+        <div class="service-price"><span class="service-price-amount">$1,000</span><span class="service-price-period">/ month</span></div>
+        <ul class="service-features">
+          <li>4 campaign emails</li>
+          <li>Copy, design and Klaviyo setup</li>
+          <li>Monthly send calendar</li>
+          <li>Monthly report</li>
+        </ul>
+        <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="service-cta">Book a Call <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <h3 class="service-title">8 campaigns a month</h3>
+        <p class="service-desc">About two emails a week, with your automated flows looked after too.</p>
+        <div class="service-price"><span class="service-price-amount">$1,800</span><span class="service-price-period">/ month</span></div>
+        <ul class="service-features">
+          <li>8 campaign emails</li>
+          <li>Copy, design and Klaviyo setup</li>
+          <li>Monthly send calendar</li>
+          <li>Monthly report</li>
+          <li>Flow upkeep: offer, product and copy updates</li>
+        </ul>
+        <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="service-cta">Book a Call <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      </div>
+    </div>
+    <p class="services-note reveal">Klaviyo and Shopify bill you directly for their own plans.</p>
+
     <details class="addons reveal">
       <summary>
         <span>
           <span class="addons-label">Add-Ons</span>
-          <span class="addons-title">Need more? Customize your plan.</span>
+          <span class="addons-title">More flows and extra sends</span>
         </span>
         <span class="addons-icon" aria-hidden="true"></span>
       </summary>
       <div class="addons-body">
-        <p class="addons-intro">Every plan above is static ads and quick-cut motion. Add exactly what your brand needs on top, month to month.</p>
-
-        <p class="addons-group-label">Flat Rate</p>
-        <ul class="addons-list">
+        <ul class="addons-list" style="margin-top:36px;margin-bottom:0;">
           <li class="addon">
             <div>
-              <p class="addon-name">Extra Static Creative</p>
-              <p class="addon-desc">One more static ad creative, delivered in your plan&rsquo;s format sizes.</p>
+              <p class="addon-name">Post-purchase flow</p>
+              <p class="addon-desc">2 emails that help new customers use what they bought and come back for more.</p>
             </div>
-            <p class="addon-price">$200</p>
+            <p class="addon-price">$600</p>
           </li>
           <li class="addon">
             <div>
-              <p class="addon-name">Extra Quick-Cut Motion Ad</p>
-              <p class="addon-desc">One more fast, feed-native motion ad in the same style as your plan.</p>
+              <p class="addon-name">Win-back flow</p>
+              <p class="addon-desc">2 emails for customers who haven&rsquo;t ordered in a while.</p>
+            </div>
+            <p class="addon-price">$600</p>
+          </li>
+          <li class="addon">
+            <div>
+              <p class="addon-name">Browse abandonment email</p>
+              <p class="addon-desc">1 email for shoppers who looked at a product and left.</p>
             </div>
             <p class="addon-price">$300</p>
           </li>
           <li class="addon">
             <div>
-              <p class="addon-name">Extra Format Size</p>
-              <p class="addon-desc">An additional aspect ratio or placement for an existing creative.</p>
+              <p class="addon-name">Extra campaign</p>
+              <p class="addon-desc">1 more email on top of your monthly plan.</p>
             </div>
-            <p class="addon-price">$100</p>
-          </li>
-          <li class="addon">
-            <div>
-              <p class="addon-name">Extra Revision Round</p>
-              <p class="addon-desc">One more round of changes on any deliverable, beyond what your plan includes.</p>
-            </div>
-            <p class="addon-price">$150</p>
+            <p class="addon-price">$300</p>
           </li>
         </ul>
-
-        <p class="addons-group-label">Scoped Per Project &middot; Price and timeline set on a quick call</p>
-        <ul class="addons-list">
-          <li class="addon">
-            <div>
-              <p class="addon-name">Full Motion Graphics Piece</p>
-              <p class="addon-desc">A custom animated piece built in After Effects: kinetic type, product animation, logo reveals.</p>
-            </div>
-            <p class="addon-price"><span class="addon-from">From</span>$800</p>
-          </li>
-          <li class="addon">
-            <div>
-              <p class="addon-name">Hero / Cinematic Piece</p>
-              <p class="addon-desc">A standalone cinematic brand film, built to anchor a full campaign.</p>
-            </div>
-            <p class="addon-price"><span class="addon-from">From</span>$1,500</p>
-          </li>
-        </ul>
-
-        <p class="addons-note">Up to 3 add-ons per month, so every deliverable gets full attention.</p>
       </div>
     </details>
-
-    <div class="identity-package reveal">
-      <div>
-        <p class="identity-package-label">One-Time Project</p>
-        <h3 class="identity-package-title">Brand Identity<br>Package</h3>
-        <p class="identity-package-desc">A complete visual identity for brands launching or rebranding. Everything you need to show up with confidence, from logo to launch creative.</p>
-      </div>
-      <ul class="identity-package-features">
-        <li>Logo + variations</li>
-        <li>Color &amp; typography system</li>
-        <li>Brand guidelines PDF</li>
-        <li>3 launch ad creatives</li>
-        <li class="feature-addon">Add logo animation: +$450</li>
-      </ul>
-      <div class="identity-package-price-block">
-        <div class="identity-package-price">$3,500</div>
-        <p class="identity-package-period">One-time fee</p>
-        <a href="#contact" class="service-cta">Get Started <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" stroke-width="1.2"/></svg></a>
-      </div>
-    </div>
-    <div class="identity-package reveal" style="margin-top:1px;">
-      <div>
-        <p class="identity-package-label">One-Time Project</p>
-        <h3 class="identity-package-title">E-Commerce<br>Listing Images</h3>
-        <p class="identity-package-desc">Your product page is your silent salesperson. I design listing images that match the quality of your product: lifestyle composites, benefit infographics, and brand story slides that convert browsers into buyers.</p>
-      </div>
-      <ul class="identity-package-features">
-        <li>1 hero image</li>
-        <li>2 lifestyle composite images</li>
-        <li>2 infographic / benefit slides</li>
-        <li>2 detail &amp; feature slides</li>
-        <li>1 brand story slide</li>
-        <li>Delivered in 1:1 &amp; 4:5 formats</li>
-        <li>2 revision rounds &middot; 7 day turnaround</li>
-      </ul>
-      <div class="identity-package-price-block">
-        <div class="identity-package-price">$1,800</div>
-        <p class="identity-package-period">Per product &middot; One-time fee</p>
-        <a href="#contact" class="service-cta">Get Started <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6H10M10 6L7 3M10 6L7 9" stroke="currentColor" stroke-width="1.2"/></svg></a>
-      </div>
-    </div>
-
   </section>
 
   <section id="process" style="background:var(--black);border-top:1px solid var(--border);">
@@ -626,57 +582,57 @@
     <div class="process-grid">
       <div class="process-step reveal">
         <p class="process-num">01</p>
-        <h3 class="process-title">Discovery Call</h3>
-        <p class="process-desc">A real conversation about your brand, your current creative, and what&rsquo;s working or not on your Meta ads.</p>
+        <h3 class="process-title">Email review</h3>
+        <p class="process-desc">I join your list, leave a checkout unfinished and see what you send. Then we go through it on a call.</p>
       </div>
       <div class="process-step reveal reveal-delay-1">
         <p class="process-num">02</p>
-        <h3 class="process-title">I Build Your Creative</h3>
-        <p class="process-desc">I handle everything: concept, design, motion. You review, give feedback, and I refine. Delivered on time, every month, without you chasing anyone.</p>
+        <h3 class="process-title">Build and test</h3>
+        <p class="process-desc">I write, design and build inside your Klaviyo account, then test in Gmail, Apple Mail and Outlook.</p>
       </div>
       <div class="process-step reveal reveal-delay-2">
         <p class="process-num">03</p>
-        <h3 class="process-title">You Run &amp; Scale</h3>
-        <p class="process-desc">Your ad manager gets fresh, tested creatives every month. You scale what works. I keep producing. It compounds over time. That&rsquo;s the point.</p>
+        <h3 class="process-title">You approve</h3>
+        <p class="process-desc">You see every email and the full flow first. Nothing goes live until you say so in writing.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-3">
+        <p class="process-num">04</p>
+        <h3 class="process-title">Go live</h3>
+        <p class="process-desc">I turn the flows on, check they&rsquo;re sending, and report on opens, clicks and orders.</p>
       </div>
     </div>
   </section>
 
   <section id="about">
     <div class="about-left">
-      <div class="section-label reveal">The Creative</div>
-      <h2 class="about-title reveal reveal-delay-1">Obsessed with<br>work that <em>earns</em><br>its place on screen.</h2>
-      <p class="about-text reveal reveal-delay-2">I am a motion graphics designer and ad creative specialist working with DTC brands on Meta paid social. With deep roots in Photoshop, Illustrator, and After Effects, I build everything from composed product statics to cinematic brand films.</p>
-      <p class="about-text reveal reveal-delay-3">I work with brands directly and as a subcontractor for agencies. Every project gets a retainer-first approach, because great creative work is not a one-time event.</p>
+      <div class="section-label reveal">About</div>
+      <h2 class="about-title reveal reveal-delay-1">A designer&rsquo;s eye<br>in your customer&rsquo;s <em>inbox.</em></h2>
+      <p class="about-text reveal reveal-delay-2">I&rsquo;m Benoit Maroun, an email designer with a background in brand design and motion. I make emails that look like they came from your brand, not from a template.</p>
+      <p class="about-text reveal reveal-delay-3">I write the copy, design the emails and build the flows myself, so you deal with one person from the first call to the last test.</p>
       <div class="about-tools reveal reveal-delay-4">
+        <span class="tool-tag">Klaviyo</span>
+        <span class="tool-tag">HTML Email</span>
         <span class="tool-tag">Photoshop</span>
-        <span class="tool-tag">After Effects</span>
         <span class="tool-tag">Illustrator</span>
-        <span class="tool-tag">Motion Design</span>
+        <span class="tool-tag">After Effects</span>
       </div>
     </div>
     <div class="about-right">
       <div class="about-visual" style="display:inline-flex;align-items:center;justify-content:center;background:transparent;">
         <div style="padding:5px;border:1px solid var(--border);background:var(--off-black);display:inline-block;">
-          <img src="Maroun_Designs_Logo.png" alt="Maroun Designs" style="width:600px;height:auto;display:block;" />
+          <img src="Maroun_Designs_Logo.png" loading="lazy" alt="Maroun Designs logo" style="width:600px;height:auto;display:block;" />
         </div>
       </div>
     </div>
   </section>
 
   <section id="contact">
-    <p class="contact-label reveal">Let's Work Together</p>
-    <h2 class="contact-title reveal reveal-delay-1">Ready to make<br>your brand <em>unforgettable?</em></h2>
-    <p class="contact-subtitle reveal reveal-delay-2">I take on a limited number of retainer clients each month. If you are serious about your creative, let's talk.</p>
-    <div class="contact-btns reveal reveal-delay-3">
-      <a href="https://mail.google.com/mail/?view=cm&amp;to=maroundesigns@gmail.com" target="_blank" rel="noopener" class="contact-btn">
-        <span>Start a Conversation</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg>
-      </a>
-      <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="contact-btn-secondary">
-        <span>Book a Discovery Call</span>
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg>
-      </a>
+    <h2 class="contact-title reveal">Let&rsquo;s look at<br><em>your emails.</em></h2>
+    <p class="contact-subtitle reveal reveal-delay-1">Book a short call. I&rsquo;ll show you what your shoppers get now and what I&rsquo;d fix first.</p>
+    <div class="contact-btns reveal reveal-delay-2">
+      <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="contact-btn"><span>Book a Call</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <a href="mailto:maroundesigns@gmail.com?subject=Our%20brand%27s%20emails" class="contact-btn-secondary"><span>Email Me</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <p class="contact-mail">maroundesigns@gmail.com</p>
     </div>
   </section>
 
@@ -688,7 +644,7 @@
     </div>
   </footer>
 
-  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  <script>
     var cursor = document.getElementById('cursor');
     var mx=0, my=0;
     document.addEventListener('mousemove', function(e){ mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; }, {passive:true});
@@ -710,12 +666,15 @@
     hamburger.addEventListener('click', function(){
       hamburger.classList.toggle('open');
       mobileMenu.classList.toggle('open');
-      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+      var open = mobileMenu.classList.contains('open');
+      hamburger.setAttribute('aria-expanded', open);
+      document.body.style.overflow = open ? 'hidden' : '';
     });
     document.querySelectorAll('.mob-link').forEach(function(a){
       a.addEventListener('click', function(){
         hamburger.classList.remove('open');
         mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
       });
     });

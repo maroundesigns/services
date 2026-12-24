@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUNDAE Email Case Study | Maroun Designs</title>
+  <meta name="description" content="SUNDAE: Five emails built around offers, a limited drop and a sale. A concept brand by Maroun Designs." />
+  <link rel="canonical" href="https://maroundesigns.com/sundae-case-study/" />
+  <meta property="og:title" content="SUNDAE email case study | Maroun Designs" />
+  <meta property="og:description" content="Five emails built around offers, a limited drop and a sale." />
+  <meta property="og:image" content="https://maroundesigns.com/images/work/sundae.jpg" />
+  <meta property="og:url" content="https://maroundesigns.com/sundae-case-study/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --black:#080808;--off-black:#111111;--cream:#F5F0EB;--gold:#C9A84C;
+      --red:#C9A84C;--c0:#2a1226;--c1:#8c2447;--ac:#FF9DB0;
+      --muted:rgba(245,240,235,.64);--border:rgba(245,240,235,.08);
+      --fd:'Playfair Display',serif;--fm:'DM Mono',monospace;--fl:'Cormorant Garamond',serif;
+    }
+    html{scroll-behavior:smooth;}
+    body{background:var(--black);color:var(--cream);font-family:var(--fm);font-size:13px;line-height:1.6;overflow-x:hidden;}
+    @media(hover:hover){body{cursor:none;}}
+    ::selection{background:var(--gold);color:var(--black);}
+    #cursor{position:fixed;width:8px;height:8px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);display:none;}
+    @media(hover:hover){#cursor{display:block;}}
+    ::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-thumb{background:var(--gold);}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;justify-content:space-between;align-items:center;padding:28px 48px;transition:background .4s;}
+    nav.scrolled{background:rgba(8,8,8,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+    .nav-back{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:color .3s;cursor:none;}
+    .nav-back:hover{color:var(--cream);}
+    .nav-logo{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--cream);text-decoration:none;letter-spacing:.05em;cursor:none;}
+    .nav-cases{position:relative;}
+    .nav-cases-btn{display:flex;align-items:center;gap:7px;background:none;border:none;color:var(--muted);font-family:var(--fm);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:none;transition:color .3s;padding:8px 0;}
+    .nav-cases-btn:hover,.nav-cases.open .nav-cases-btn{color:var(--cream);}
+    .nav-cases-btn svg{transition:transform .3s;}
+    .nav-cases.open .nav-cases-btn svg{transform:rotate(180deg);}
+    .nav-dropdown{visibility:hidden;position:absolute;top:calc(100% + 16px);right:0;background:rgba(12,12,12,.97);backdrop-filter:blur(16px);border:1px solid var(--border);min-width:200px;opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .25s,transform .25s;z-index:600;}
+    .nav-cases.open .nav-dropdown{visibility:visible;opacity:1;pointer-events:all;transform:none;}
+    .nav-dropdown a{display:block;padding:15px 20px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--border);transition:color .2s,background .2s;cursor:none;}
+    .nav-dropdown a:last-child{border-bottom:none;}
+    .nav-dropdown a:hover{color:var(--cream);background:rgba(255,255,255,.03);}
+    .nav-dropdown a.current{color:var(--gold);pointer-events:none;}
+
+    #hero{min-height:92vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 72px;position:relative;overflow:hidden;background:var(--c0);}
+    .hero-grad{position:absolute;inset:0;background:linear-gradient(135deg,#1a0305 0%,#3d0000 40%,#080808 100%);}
+    .hero-noise{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+    .hero-content{position:relative;z-index:1;}
+    .hero-eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(139,0,0,.9);margin-bottom:28px;opacity:0;animation:fadeUp .7s ease .3s forwards;}
+    .hero-eyebrow::before{content:'';width:28px;height:1px;background:rgba(139,0,0,.7);}
+    .hero-brand{font-family:var(--fd);font-size:clamp(64px,11vw,148px);font-weight:900;line-height:.82;letter-spacing:-.025em;opacity:0;animation:fadeUp .9s ease .5s forwards;}
+    .hero-tagline{font-family:var(--fl);font-size:clamp(16px,2.2vw,28px);font-weight:300;color:var(--muted);margin-top:24px;opacity:0;animation:fadeUp .7s ease .75s forwards;font-style:italic;}
+    .hero-foot{display:flex;align-items:center;gap:48px;margin-top:52px;padding-top:28px;border-top:1px solid rgba(245,240,235,.08);opacity:0;animation:fadeUp .6s ease 1s forwards;}
+    .hf-item{display:flex;flex-direction:column;gap:5px;}
+    .hf-label{font-size:8px;letter-spacing:.28em;text-transform:uppercase;color:rgba(139,0,0,.8);}
+    .hf-val{font-family:var(--fl);font-size:16px;font-weight:300;color:var(--muted);}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+    #cta{padding:120px 48px;text-align:center;background:var(--black);border-top:1px solid var(--border);}
+    .cta-label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+    .cta-title{font-family:var(--fd);font-size:clamp(40px,6vw,80px);font-weight:900;line-height:1.02;letter-spacing:-.025em;margin-bottom:20px;}
+    .cta-title em{font-style:italic;font-weight:400;color:var(--gold);}
+    .cta-sub{font-family:var(--fl);font-size:19px;font-weight:300;color:var(--muted);max-width:460px;margin:0 auto 52px;line-height:1.7;}
+    .cta-btns{display:flex;justify-content:center;flex-direction:column;align-items:center;gap:0;}
+    .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:var(--gold);color:var(--black);text-decoration:none;padding:22px 52px;font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;position:relative;overflow:hidden;width:100%;max-width:400px;}
+    .btn-primary::after{content:'';position:absolute;inset:0;background:var(--cream);transform:translateY(101%);transition:transform .3s;}
+    .btn-primary:hover::after{transform:translateY(0);}
+    .btn-primary>*{position:relative;z-index:1;}
+    .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:none;color:var(--gold);text-decoration:none;padding:20px 52px;font-family:var(--fm);font-size:11px;letter-spacing:.22em;text-transform:uppercase;border:1px solid var(--gold);margin-top:16px;position:relative;overflow:hidden;transition:color .3s;width:100%;max-width:400px;}
+    .btn-secondary::after{content:'';position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .3s;z-index:0;}
+    .btn-secondary:hover{color:var(--black);}
+    .btn-secondary:hover::after{transform:translateY(0);}
+    .btn-secondary>*{position:relative;z-index:1;}
+
+    footer{background:var(--off-black);border-top:1px solid var(--border);padding:32px 48px;display:flex;justify-content:space-between;align-items:center;}
+    .footer-logo{font-family:var(--fd);font-size:16px;font-weight:700;}
+    .footer-copy{font-size:11px;color:var(--muted);letter-spacing:.1em;}
+    .footer-back{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .3s;}
+    .footer-back:hover{color:var(--gold);}
+
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s,transform .7s;}
+    .reveal.visible{opacity:1;transform:none;}
+    .rd1{transition-delay:.1s;}.rd2{transition-delay:.22s;}.rd3{transition-delay:.34s;}
+
+    @media(max-width:900px){
+      nav{padding:20px 24px;}
+      #hero{padding:0 24px 52px;min-height:75vh;}
+      #cta{padding:72px 24px;}
+      footer{padding:24px;flex-direction:column;gap:16px;text-align:center;}
+      .footer-copy{display:none;}
+      .hero-foot{flex-wrap:wrap;gap:24px;margin-top:36px;}
+    }
+    @media(max-width:520px){
+      .nav-logo{display:none;}
+      .btn-primary,.btn-secondary{padding:18px 24px;font-size:10px;}
+    }
+    .hero-grad{background:linear-gradient(120deg,var(--c0) 0%,var(--c1) 55%,var(--c0) 100%);}
+    #hero{background:var(--c0);min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:56px;align-items:end;padding-top:130px;}
+    .hero-content{padding-bottom:4px;}
+    .hero-brand{font-size:clamp(60px,8.4vw,124px);line-height:.95;}
+    .hero-tagline{color:rgba(245,240,235,.86);font-size:clamp(20px,2vw,27px);font-style:normal;max-width:460px;line-height:1.4;}
+    .hero-eyebrow,.hf-label{color:var(--ac);}
+    .hero-eyebrow::before{background:var(--ac);}
+    .hero-foot{gap:32px;align-items:flex-start;}
+    .hf-item{flex:1;}.hf-label{font-size:10px;letter-spacing:.14em;}
+    .hf-val{color:rgba(245,240,235,.86);line-height:1.4;font-size:17px;}
+    .hero-img{position:relative;z-index:1;opacity:0;animation:fadeUp .9s ease .6s forwards;}
+    .hero-img img{width:100%;height:auto;display:block;}
+    .block{padding:100px 48px 0;}
+    h2.h{font-family:var(--fd);font-size:clamp(34px,4vw,56px);font-weight:700;line-height:1.08;letter-spacing:-.02em;}
+    .lead{font-family:var(--fl);font-size:clamp(22px,2.2vw,30px);line-height:1.45;color:var(--cream);max-width:860px;margin-top:28px;}
+    .how{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:64px;}
+    .how h3{font-family:var(--fd);font-size:22px;margin-bottom:10px;}
+    .how p{font-family:var(--fl);font-size:19px;line-height:1.6;color:var(--muted);}
+    .flow{margin-top:52px;}
+    .flow h3{font-family:var(--fd);font-size:26px;}
+    .flow>p{color:var(--muted);margin:6px 0 20px;}
+    .steps{display:flex;align-items:stretch;}
+    .step{background:var(--off-black);border:1px solid rgba(245,240,235,.16);padding:18px 20px;min-width:0;flex:0 1 250px;color:inherit;text-decoration:none;transition:border-color .3s;}
+    a.step:hover{border-color:var(--ac);}
+    .step b{display:block;font-weight:500;font-size:14px;}
+    .step span{display:block;color:var(--muted);font-size:12px;margin-top:5px;}
+    .step.start{background:var(--c1);border-color:var(--c1);}.step.start span{color:rgba(245,240,235,.86);}
+    .wait{align-self:center;display:flex;align-items:center;font-size:12px;color:var(--ac);white-space:nowrap;}
+    .wait::before,.wait::after{content:'';width:18px;height:1px;background:var(--ac);opacity:.6;margin:0 8px;}
+    .bar{position:sticky;top:78px;z-index:40;display:flex;gap:12px;flex-wrap:wrap;padding:12px 0;margin-top:36px;pointer-events:none;}
+    .seg{display:inline-flex;background:var(--off-black);border:1px solid rgba(245,240,235,.22);pointer-events:auto;}
+    .seg button{background:none;border:0;color:var(--muted);font-family:var(--fm);font-size:12px;min-height:44px;padding:0 20px;}
+    .seg button[aria-pressed=true]{background:var(--cream);color:var(--black);}
+    .mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:64px;padding:56px 0 72px;border-top:1px solid var(--border);scroll-margin-top:70px;}
+    .mail:first-of-type{border-top:0;padding-top:32px;}
+    .info{align-self:start;position:sticky;top:160px;}
+    .info h3{font-family:var(--fd);font-size:clamp(28px,2.8vw,40px);line-height:1.1;}
+    .when{color:var(--ac);font-size:13px;margin-top:10px;}
+    .subj{margin-top:24px;font-size:14px;}.subj small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px;}
+    .job{font-family:var(--fl);font-size:22px;line-height:1.45;margin-top:22px;}
+    .why{list-style:none;margin-top:18px;display:grid;gap:12px;}
+    .why li{font-family:var(--fl);font-size:18px;line-height:1.55;color:var(--muted);}
+    .view{position:relative;overflow:hidden;justify-self:center;width:100%;transition:max-height .5s ease;}
+    .fw{overflow:hidden;margin:0 auto;}
+    .fw iframe{border:0;display:block;transform-origin:0 0;pointer-events:none;}
+    .view.cut{max-height:760px;}
+    .view.cut::after{content:'';position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(transparent,var(--black) 85%);pointer-events:none;}
+    .full{display:block;margin:18px auto 0;background:none;border:1px solid rgba(245,240,235,.3);color:var(--cream);font-family:var(--fm);font-size:12px;min-height:44px;padding:0 24px;transition:border-color .3s,color .3s;}
+    .full:hover{border-color:var(--ac);color:var(--ac);}
+    .note{padding:56px 48px 100px;color:var(--muted);font-size:13px;}.note p{max-width:760px;}
+    :focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
+    @media(hover:hover){a,button{cursor:none;}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;}html{scroll-behavior:auto;}}
+    @media(min-width:1500px){#hero,.block,.note{padding-left:calc((100vw - 1400px)/2);padding-right:calc((100vw - 1400px)/2);}}
+    @media(max-width:1100px){.mail{gap:36px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);}}
+    @media(max-width:900px){
+      #hero{display:block;padding-top:110px;padding-bottom:0;}
+      .hero-img{margin:44px -24px 0;}
+      .block{padding:72px 24px 0;}.note{padding:40px 24px 72px;}
+      .how{grid-template-columns:1fr;gap:28px;margin-top:44px;}
+      .steps{flex-direction:column;}.step{flex:none;width:100%;}
+      .wait{flex-direction:column;align-self:flex-start;margin-left:28px;}
+      .wait::before,.wait::after{width:1px;height:12px;margin:5px 0;}
+      .bar{top:62px;}
+      .mail{grid-template-columns:minmax(0,1fr);gap:32px;padding:44px 0 56px;}
+      .info{position:static;}
+      .seg button{padding:0 15px;}
+    }
+    @media(max-width:520px){.hero-foot{display:grid;gap:18px;}}
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+
+  <nav id="main-nav">
+    <a href="../index.html" class="nav-back">&larr; All Work</a>
+    <a href="../index.html" class="nav-logo">MD.</a>
+    <div class="nav-cases">
+      <button class="nav-cases-btn" aria-expanded="false">Case Studies <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 3.5L5 6.5L8 3.5" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <div class="nav-dropdown">
+        <a href="../leve-case-study/index.html">LEVÉ</a>
+        <a href="../sundae-case-study/index.html" class=current>SUNDAE</a>
+        <a href="../rouge-case-study/index.html">ROUGE</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-grad"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Email case study &middot; Concept brand</p>
+      <h1 class="hero-brand">SUNDAE</h1>
+      <p class="hero-tagline">Five emails built around offers, a limited drop and a sale.</p>
+      <div class="hero-foot"><div class="hf-item"><p class="hf-label">Designed</p><p class="hf-val">Welcome series, abandoned checkout, 2 campaigns</p></div><div class="hf-item"><p class="hf-label">Made with</p><p class="hf-val">HTML email for Klaviyo, AI imagery</p></div><div class="hf-item"><p class="hf-label">Offer</p><p class="hf-val">15% off the first order</p></div></div>
+    </div>
+    <div class="hero-img"><img src="../images/work/sundae.jpg" width="1350" height="1140" alt="Three SUNDAE emails side by side" /></div>
+  </section>
+
+  <section class="block">
+    <h2 class="h reveal">The brief</h2>
+    <p class="lead reveal">SUNDAE sells bright, affordable makeup, and its shoppers expect offers. The emails have to make each deal obvious in a second without turning into noise.</p>
+    <div class="how reveal"><div><h3>Offer first</h3><p>The discount, code or drop is the first thing you read, in live text rather than inside a photo.</p></div><div><h3>Deadlines that are real</h3><p>A code that ends in 72 hours is followed by an email when it’s about to end. No fake timers.</p></div><div><h3>Sell the set</h3><p>Bundles and trios give people an easy next step and can raise the order value.</p></div></div>
+  </section>
+
+  <section class="block">
+    <h2 class="h reveal">How the flows run</h2>
+    <div class="flow reveal">
+      <h3>Welcome series</h3>
+      <p>Stops if they order</p>
+      <div class="steps"><div class="step start"><b>Trigger</b><span>Someone joins the email list</span></div><span class="wait">right away</span><a class="step" href="#w1-welcome"><b>Welcome + code</b><span>Your 15% off is inside 🍓</span></a><span class="wait">2 days</span><a class="step" href="#w2-lastcall"><b>Code expiring</b><span>Your 15% off ends tomorrow</span></a></div>
+    </div>
+    <div class="flow reveal">
+      <h3>Abandoned checkout</h3>
+      <p>Stops if they order</p>
+      <div class="steps"><div class="step start"><b>Trigger</b><span>Someone starts checkout and leaves</span></div><span class="wait">4 hours</span><a class="step" href="#a1-cart"><b>Cart + free shipping</b><span>You left something sweet behind</span></a></div>
+    </div>
+  </section>
+
+  <section class="block" id="emails">
+    <h2 class="h reveal">The emails</h2>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Screen size"><button data-w="d" aria-pressed="true">Desktop</button><button data-w="m" aria-pressed="false">Phone</button></div>
+      <div class="seg" role="group" aria-label="Color mode"><button data-t="light" aria-pressed="true">Light</button><button data-t="dark" aria-pressed="false">Dark</button></div>
+    </div>
+    <article class="mail" id="w1-welcome">
+      <div class="info">
+        <h3>Welcome + code</h3>
+        <p class="when">Right after signup</p>
+        <p class="subj"><small>Subject line</small>Your 15% off is inside 🍓</p>
+        <p class="job">Deliver the signup offer and get a first order.</p>
+        <ul class="why"><li>The code is the biggest thing after the headline, with its 72-hour limit stated up front.</li><li>Three products with prices let people shop straight from the email.</li></ul>
+      </div>
+      <div>
+        <div class="view cut" id="v-w1-welcome"><div class="fw"><iframe title="SUNDAE email: Welcome + code" loading="lazy" tabindex="-1" data-src="../emails/sundae/sundae-w1-welcome" src="../emails/sundae/sundae-w1-welcome.light.html" data-d="1940" data-m="1676" width="640" height="1940"></iframe></div></div>
+        <button class="full" aria-expanded="false" aria-controls="v-w1-welcome">Show full email</button>
+      </div>
+    </article>
+    <article class="mail" id="w2-lastcall">
+      <div class="info">
+        <h3>Code expiring</h3>
+        <p class="when">Day 2, if they haven’t ordered</p>
+        <p class="subj"><small>Subject line</small>Your 15% off ends tomorrow</p>
+        <p class="job">Use the deadline to bring back people who haven’t bought.</p>
+        <ul class="why"><li>The deadline is real: the first email promised 72 hours.</li><li>“Any 3 for $40” answers “where do I start?”</li><li>The countdown is a still picture in this concept. In a client build it’s a live timer.</li></ul>
+      </div>
+      <div>
+        <div class="view cut" id="v-w2-lastcall"><div class="fw"><iframe title="SUNDAE email: Code expiring" loading="lazy" tabindex="-1" data-src="../emails/sundae/sundae-w2-lastcall" src="../emails/sundae/sundae-w2-lastcall.light.html" data-d="1650" data-m="1542" width="640" height="1650"></iframe></div></div>
+        <button class="full" aria-expanded="false" aria-controls="v-w2-lastcall">Show full email</button>
+      </div>
+    </article>
+    <article class="mail" id="a1-cart">
+      <div class="info">
+        <h3>Cart + free shipping</h3>
+        <p class="when">4 hours after leaving checkout</p>
+        <p class="subj"><small>Subject line</small>You left something sweet behind</p>
+        <p class="job">Recover the order with a small incentive.</p>
+        <ul class="why"><li>Free shipping takes away a common reason for leaving without cutting the product price.</li><li>The offer is in the top bar and the preview text, so it’s seen before the email is opened.</li></ul>
+      </div>
+      <div>
+        <div class="view cut" id="v-a1-cart"><div class="fw"><iframe title="SUNDAE email: Cart + free shipping" loading="lazy" tabindex="-1" data-src="../emails/sundae/sundae-a1-cart" src="../emails/sundae/sundae-a1-cart.light.html" data-d="1420" data-m="1427" width="640" height="1420"></iframe></div></div>
+        <button class="full" aria-expanded="false" aria-controls="v-a1-cart">Show full email</button>
+      </div>
+    </article>
+    <article class="mail" id="c1-sorbet">
+      <div class="info">
+        <h3>Limited drop</h3>
+        <p class="when">One-off campaign</p>
+        <p class="subj"><small>Subject line</small>New: the Sorbet shades 🍋</p>
+        <p class="job">Launch a small collection and sell the set.</p>
+        <ul class="why"><li>The scarcity is honest: a seasonal run, with no invented timer.</li><li>Each shade gets its own tile, then the trio offers a better price for all three.</li></ul>
+      </div>
+      <div>
+        <div class="view cut" id="v-c1-sorbet"><div class="fw"><iframe title="SUNDAE email: Limited drop" loading="lazy" tabindex="-1" data-src="../emails/sundae/sundae-c1-sorbet" src="../emails/sundae/sundae-c1-sorbet.light.html" data-d="2128" data-m="1809" width="640" height="2128"></iframe></div></div>
+        <button class="full" aria-expanded="false" aria-controls="v-c1-sorbet">Show full email</button>
+      </div>
+    </article>
+    <article class="mail" id="c2-sale">
+      <div class="info">
+        <h3>Sitewide sale</h3>
+        <p class="when">One-off campaign</p>
+        <p class="subj"><small>Subject line</small>25% off everything. Yes, everything.</p>
+        <p class="job">Sell as much as possible while the sale is on.</p>
+        <ul class="why"><li>“25% off” is live text, so it shows even with images off.</li><li>Product tiles go straight to shopping, and there’s no code to remember.</li></ul>
+      </div>
+      <div>
+        <div class="view cut" id="v-c2-sale"><div class="fw"><iframe title="SUNDAE email: Sitewide sale" loading="lazy" tabindex="-1" data-src="../emails/sundae/sundae-c2-sale" src="../emails/sundae/sundae-c2-sale.light.html" data-d="2216" data-m="1922" width="640" height="2216"></iframe></div></div>
+        <button class="full" aria-expanded="false" aria-controls="v-c2-sale">Show full email</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="note"><p>SUNDAE is a concept brand I made up. Its products, prices, codes and customer reviews are sample content, and its product and model images are AI-generated.</p></section>
+
+  <section id="cta">
+    <h2 class="cta-title reveal">Let&rsquo;s look at<br><em>your emails.</em></h2>
+    <p class="cta-sub reveal rd1">Book a short call. I&rsquo;ll show you what your shoppers get now and what I&rsquo;d fix first.</p>
+    <div class="cta-btns reveal rd2">
+      <a href="https://calendly.com/maroundesigns/new-meeting" target="_blank" rel="noopener" class="btn-primary"><span>Book a Call</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <a href="mailto:maroundesigns@gmail.com?subject=Our%20brand%27s%20emails" class="btn-secondary"><span>Email Me</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.2"/></svg></a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">MD.</div>
+    <p class="footer-copy">&copy; 2026 Maroun Designs. All rights reserved.</p>
+    <a href="../index.html" class="footer-back">&larr; Back to Home</a>
+  </footer>
+
+  <script>
+    var cursor=document.getElementById('cursor');
+    document.addEventListener('mousemove',function(e){cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';},{passive:true});
+    var nav=document.getElementById('main-nav');
+    window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>60);},{passive:true});
+    var dd=document.querySelector('.nav-cases');
+    document.querySelector('.nav-cases-btn').addEventListener('click',function(){this.setAttribute('aria-expanded',dd.classList.toggle('open'));});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target))dd.classList.remove('open');});
+    var revObs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});},{threshold:0.08});
+    document.querySelectorAll('.reveal').forEach(function(el){revObs.observe(el);});
+
+    var st={w:innerWidth<700?'m':'d',t:'light'};
+    var frames=[].slice.call(document.querySelectorAll('.fw iframe'));
+    function fit(){
+      frames.forEach(function(f){
+        var W=st.w==='d'?640:375,H=+f.dataset[st.w],k=Math.min(1,f.closest('.view').clientWidth/W);
+        f.style.width=W+'px';f.style.height=H+'px';f.style.transform='scale('+k+')';
+        f.parentNode.style.width=W*k+'px';f.parentNode.style.height=H*k+'px';
+      });
+    }
+    function press(){document.querySelectorAll('.seg button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w?b.dataset.w===st.w:b.dataset.t===st.t);});}
+    document.querySelectorAll('.seg button').forEach(function(b){b.addEventListener('click',function(){
+      if(b.dataset.w){
+        var a=frames.map(function(f){return f.closest('.mail');}).filter(function(m){return m.getBoundingClientRect().bottom>180;})[0],y=a&&a.getBoundingClientRect().top;
+        st.w=b.dataset.w;fit();
+        if(a)window.scrollBy({top:a.getBoundingClientRect().top-y,behavior:'instant'});
+      }else{st.t=b.dataset.t;frames.forEach(function(f){f.src=f.dataset.src+'.'+st.t+'.html';});}
+      press();
+    });});
+    document.querySelectorAll('.full').forEach(function(b){b.addEventListener('click',function(){
+      var v=b.previousElementSibling,cut=v.classList.toggle('cut');
+      b.setAttribute('aria-expanded',!cut);b.textContent=cut?'Show full email':'Show less';
+      if(cut)b.closest('.mail').scrollIntoView({block:'start'});
+    });});
+    addEventListener('resize',fit);fit();press();
+  </script>
+</body>
+</html>
